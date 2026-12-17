@@ -31,6 +31,8 @@ Then choose **My own node** in the wallet's node settings, with port 8732 and th
 ZECNEROD=/path/to/zecnerod python3 -m unittest discover -s tests   # runs a Regtest node
 ```
 
+zecnerod is built with one patch, `patches/zcash-subtree-check.patch`. zecnerod 1.0.0 compares the first complete Sapling and Orchard subtrees with Zcash's at every start, so on Zecnero Mainnet it aborts (exit code -6) at any start after block 6,286. The patch removes that comparison; consensus rules and the full check of the stored subtrees are unchanged. Drop it once the Zecnero project fixes this.
+
 Pushing a tag such as `v1.0.0-1` builds zecnerod from source for amd64 and arm64, runs the tests against it on both, and pushes `ghcr.io/dwarner5522/umbrel-zecnero`. The run's summary has the reference for `docker-compose.yml`.
 
 For a new zecnerod release, change `ZECNEROD_COMMIT` in the `Dockerfile`. Each release stops working at a set block, about 105 days after it came out.

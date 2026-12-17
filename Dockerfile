@@ -15,6 +15,11 @@ RUN git init -q . \
 	&& git checkout -q FETCH_HEAD \
 	&& test "$(git rev-parse HEAD)" = "${ZECNEROD_COMMIT}"
 
+# Without this, zecnerod aborts at every start once the chain is past block 6,286: it compares the
+# first complete Orchard subtree with Zcash's. No consensus rule or stored data changes.
+COPY patches /src/patches
+RUN git apply --verbose /src/patches/zcash-subtree-check.patch
+
 # mainnet-release refuses to compile while any Mainnet parameter is a placeholder
 RUN CARGO_INCREMENTAL=0 cargo build --locked --release -p zebrad --bin zecnerod --features mainnet-release \
 	&& install -D -m 0755 target/release/zecnerod /out/zecnerod \
