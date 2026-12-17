@@ -49,10 +49,12 @@
 					<li>On your computer, save this node's login as a cookie file (Linux or macOS):
 						<div class="command"><pre id="cookie-command">–</pre><button data-copy="cookie-command">Copy</button></div>
 					</li>
-					<li>Open the tunnel and leave it running while you use the wallet. It asks for your Umbrel password:
+					<li>Open the tunnel. It asks for the password of that SSH login, then prints nothing more: leave the window open while you use the wallet.
+						<label class="login">SSH login name <input id="ssh-user" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" /></label>
+						<span class="hint">On umbrelOS it is <code>umbrel</code>. If you installed Umbrel on your own Linux system, it is your account there, for example <code>orangepi</code>.</span>
 						<div class="command"><pre id="tunnel-command">–</pre><button data-copy="tunnel-command">Copy</button></div>
 					</li>
-					<li>In the wallet, open <b>Node settings</b>, choose <b>My own node</b>, set the port to <code id="wallet-port">–</code> and the cookie file to the full path of <code>zecnero-umbrel.cookie</code> in your home folder. Then click <b>Save and test</b>.</li>
+					<li>In the wallet, open <b>Node settings</b>, choose <b>My own node</b>, set the port to <code id="wallet-port">–</code> and the cookie file path to the one printed in step 1. Then click <b>Save and test</b>.</li>
 				</ol>
 			</section>
 

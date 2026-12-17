@@ -41,15 +41,25 @@ function show(s) {
 
 async function connection() {
 	const c = await getJson('api/connect');
-	set('rpc-host', c.host);
 	set('rpc-port', c.rpcPort);
 	set('rpc-user', c.rpcUser);
 	set('p2p-port', c.p2pPort);
 	set('wallet-port', c.rpcPort);
 	$('rpc-pass').dataset.value = c.rpcPass;
-	const cookie = (pass) => `(umask 077; echo '${c.rpcUser}:${pass}' > ~/zecnero-umbrel.cookie)`;
+	const cookie = (pass) => `(umask 077; echo '${c.rpcUser}:${pass}' > ~/zecnero-umbrel.cookie); echo ~/zecnero-umbrel.cookie`;
 	$('cookie-command').dataset.value = cookie(c.rpcPass);
-	set('tunnel-command', `ssh -N -L ${c.rpcPort}:127.0.0.1:${c.rpcPort} umbrel@${c.host}`);
+	// the address this page was opened with works from this computer; umbrel.local may not
+	const host = location.hostname || c.host;
+	set('rpc-host', host);
+	const user = $('ssh-user');
+	user.value = localStorage.getItem('sshUser') || 'umbrel';
+	const tunnel = () => {
+		const name = /^[A-Za-z0-9._-]+$/.test(user.value.trim()) ? user.value.trim() : 'umbrel';
+		localStorage.setItem('sshUser', name);
+		set('tunnel-command', `ssh -N -L ${c.rpcPort}:127.0.0.1:${c.rpcPort} ${name}@${host}`);
+	};
+	user.oninput = tunnel;
+	tunnel();
 	const reveal = (on) => {
 		set('rpc-pass', on ? c.rpcPass : '••••••••');
 		set('cookie-command', cookie(on ? c.rpcPass : '••••••••'));

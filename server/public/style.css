@@ -109,3 +109,6 @@ footer { padding: 26px 20px 36px; color: var(--muted); font-size: 13px; text-ali
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .copying { position: fixed; opacity: 0; }
+.login { display: flex; align-items: center; gap: 10px; margin: 8px 0 4px; }
+.login input { width: 160px; padding: 6px 10px; border: 1px solid var(--line); background: var(--page); color: var(--text); font: 13px var(--mono); }
+li .hint { display: block; margin-bottom: 8px; }

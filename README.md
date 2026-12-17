@@ -21,6 +21,8 @@ The wallet only accepts a node on the same computer (with a cookie file), or an 
 ssh -N -L 8732:127.0.0.1:8732 umbrel@umbrel.local
 ```
 
+`umbrel` is the SSH login on umbrelOS. Where Umbrel was installed on another Linux system, as on an Orange Pi with Umbrel 0.5.4, use your account there, for example `orangepi`.
+
 Then choose **My own node** in the wallet's node settings, with port 8732 and that cookie file.
 
 ## Build and test
