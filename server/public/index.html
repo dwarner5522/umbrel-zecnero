@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#1f1f1f" />
+		<title>Zecnero Node</title>
+		<link rel="icon" type="image/svg+xml" href="zecnero-coin.svg" />
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header class="masthead">
+			<div class="wrap">
+				<div class="brand">
+					<img src="zecnero-coin.svg" alt="" width="46" height="46" />
+					<div>
+						<h1>Zecnero Node</h1>
+						<p id="version">zecnerod</p>
+					</div>
+					<span class="pill" id="pill">Starting</span>
+				</div>
+				<section class="hero" aria-live="polite">
+					<div class="figure"><span id="percent">–</span><small>of the blockchain</small></div>
+					<div class="hero-text">
+						<div class="bar"><div id="bar"></div></div>
+						<p id="message">Connecting…</p>
+					</div>
+				</section>
+			</div>
+		</header>
+
+		<main class="wrap">
+			<div class="notice bad" id="offline" hidden>Can't reach the app. Trying again.</div>
+			<div class="notice" id="support" hidden></div>
+
+			<section class="stats" aria-label="Node statistics">
+				<div class="stat"><span>Block height</span><b id="height">–</b><span id="tip">–</span></div>
+				<div class="stat"><span>Peers</span><b id="peers">–</b><span id="peers-in">connected</span></div>
+				<div class="stat"><span>Network hashrate</span><b id="rate">–</b><span id="rate-unit">H/s</span></div>
+				<div class="stat"><span>Difficulty</span><b id="difficulty">–</b><span>&nbsp;</span></div>
+				<div class="stat"><span>Mempool</span><b id="mempool">–</b><span>transactions</span></div>
+				<div class="stat"><span>Blockchain size</span><b id="size">–</b><span id="size-unit">B</span></div>
+			</section>
+
+			<section class="card">
+				<h2>Connect your desktop wallet</h2>
+				<p class="hint">The Zecnero wallet only talks to a node on the same computer, or to one with a public HTTPS certificate. An SSH tunnel makes this node look like it runs on your computer, and encrypts the connection.</p>
+				<ol>
+					<li>On your computer, save this node's login as a cookie file (Linux or macOS):
+						<div class="command"><pre id="cookie-command">–</pre><button data-copy="cookie-command">Copy</button></div>
+					</li>
+					<li>Open the tunnel and leave it running while you use the wallet. It asks for your Umbrel password:
+						<div class="command"><pre id="tunnel-command">–</pre><button data-copy="tunnel-command">Copy</button></div>
+					</li>
+					<li>In the wallet, open <b>Node settings</b>, choose <b>My own node</b>, set the port to <code id="wallet-port">–</code> and the cookie file to the full path of <code>zecnero-umbrel.cookie</code> in your home folder. Then click <b>Save and test</b>.</li>
+				</ol>
+			</section>
+
+			<div class="columns">
+				<section class="card">
+					<h2>RPC details</h2>
+					<p class="hint">For miners and other software on your network. JSON-RPC over plain HTTP: don't forward this port on your router.</p>
+					<dl>
+						<div><dt>Host</dt><dd><code id="rpc-host">–</code><button data-copy="rpc-host">Copy</button></dd></div>
+						<div><dt>Port</dt><dd><code id="rpc-port">–</code><button data-copy="rpc-port">Copy</button></dd></div>
+						<div><dt>User name</dt><dd><code id="rpc-user">–</code><button data-copy="rpc-user">Copy</button></dd></div>
+						<div><dt>Password</dt><dd><code id="rpc-pass">••••••••</code><button id="reveal" aria-pressed="false">Show</button><button data-copy="rpc-pass">Copy</button></dd></div>
+					</dl>
+				</section>
+				<section class="card">
+					<h2>Network</h2>
+					<p class="hint">Forward the P2P port on your router to your Umbrel so other Zecnero nodes can connect to yours. This is optional.</p>
+					<dl>
+						<div><dt>P2P port</dt><dd><code id="p2p-port">–</code><button data-copy="p2p-port">Copy</button></dd></div>
+						<div><dt>Network</dt><dd><code id="network">–</code></dd></div>
+						<div><dt>Running for</dt><dd><code id="uptime">–</code></dd></div>
+						<div><dt>Mining payout</dt><dd><code id="miner">–</code></dd></div>
+					</dl>
+					<p class="hint">The mining payout is set in the Zecnero Datum app.</p>
+				</section>
+			</div>
+
+			<section class="card">
+				<h2>Peers <span class="count" id="peer-count"></span></h2>
+				<div class="scroll">
+					<table>
+						<thead><tr><th>Address</th><th>Direction</th><th>Software</th><th class="num">Ping</th></tr></thead>
+						<tbody id="peer-rows"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<section class="card">
+				<details id="log-details"><summary>Node log</summary><pre id="log">Loading…</pre></details>
+			</section>
+		</main>
+		<footer>A community app, not made by the Zecnero project · <a href="https://zecnero.org" target="_blank" rel="noreferrer">zecnero.org</a></footer>
+		<script src="common.js"></script>
+		<script src="app.js"></script>
+	</body>
+</html>
