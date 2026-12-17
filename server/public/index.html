@@ -46,15 +46,18 @@
 				<h2>Connect your desktop wallet</h2>
 				<p class="hint">The Zecnero wallet only talks to a node on the same computer, or to one with a public HTTPS certificate. An SSH tunnel makes this node look like it runs on your computer, and encrypts the connection.</p>
 				<ol>
-					<li>On your computer, save this node's login as a cookie file (Linux or macOS):
+					<li>Create the cookie file, which holds this node's login. On Linux or macOS, paste this command into a <b>terminal</b> on your computer and press Enter. It creates the file and prints its path:
 						<div class="command"><pre id="cookie-command">–</pre><button data-copy="cookie-command">Copy</button></div>
+						<span class="hint">Don't paste the command into the wallet or into a file. To create the file yourself instead, for example on Windows, save a plain text file with only this line in it:</span>
+						<div class="command"><pre id="cookie-line">–</pre><button data-copy="cookie-line">Copy</button></div>
+						<span class="hint">Use the Copy buttons: text selected by hand has dots in place of the password.</span>
 					</li>
 					<li>Open the tunnel. It asks for the password of that SSH login, then prints nothing more: leave the window open while you use the wallet.
 						<label class="login">SSH login name <input id="ssh-user" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" /></label>
 						<span class="hint">On umbrelOS it is <code>umbrel</code>. If you installed Umbrel on your own Linux system, it is your account there, for example <code>orangepi</code>.</span>
 						<div class="command"><pre id="tunnel-command">–</pre><button data-copy="tunnel-command">Copy</button></div>
 					</li>
-					<li>In the wallet, open <b>Node settings</b>, choose <b>My own node</b>, set the port to <code id="wallet-port">–</code> and the cookie file path to the one printed in step 1. Then click <b>Save and test</b>.</li>
+					<li>In the wallet, open <b>Node settings</b>, choose <b>My own node</b>, set the port to <code id="wallet-port">–</code> and the cookie file path to the file from step 1. Then click <b>Save and test</b>. If the wallet says <b>node rejected the cookie (401)</b>, the file has something other than that one line in it.</li>
 				</ol>
 			</section>
 

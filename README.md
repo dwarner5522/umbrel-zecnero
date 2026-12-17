@@ -14,7 +14,7 @@ zecnerod's own RPC is only reachable inside the container.
 
 ## Connecting the Zecnero desktop wallet
 
-The wallet only accepts a node on the same computer (with a cookie file), or an `https://` address with a publicly trusted certificate. An address such as `https://umbrel.local:8732` can't work. Use an SSH tunnel; the dashboard shows these commands with your password filled in:
+The wallet only accepts a node on the same computer (with a cookie file), or an `https://` address with a publicly trusted certificate. An address such as `https://umbrel.local:8732` can't work. Use an SSH tunnel; the dashboard shows these commands with your password filled in. Run them in a terminal. The cookie file must contain only the line `umbrel:<RPC password>`; with anything else in it, the wallet says "node rejected the cookie (401)".
 
 ```sh
 (umask 077; echo 'umbrel:<RPC password>' > ~/zecnero-umbrel.cookie)

@@ -48,6 +48,7 @@ async function connection() {
 	$('rpc-pass').dataset.value = c.rpcPass;
 	const cookie = (pass) => `(umask 077; echo '${c.rpcUser}:${pass}' > ~/zecnero-umbrel.cookie); echo ~/zecnero-umbrel.cookie`;
 	$('cookie-command').dataset.value = cookie(c.rpcPass);
+	$('cookie-line').dataset.value = `${c.rpcUser}:${c.rpcPass}`;
 	// the address this page was opened with works from this computer; umbrel.local may not
 	const host = location.hostname || c.host;
 	set('rpc-host', host);
@@ -63,6 +64,7 @@ async function connection() {
 	const reveal = (on) => {
 		set('rpc-pass', on ? c.rpcPass : '••••••••');
 		set('cookie-command', cookie(on ? c.rpcPass : '••••••••'));
+		set('cookie-line', `${c.rpcUser}:${on ? c.rpcPass : '••••••••'}`);
 		set('reveal', on ? 'Hide' : 'Show');
 		$('reveal').setAttribute('aria-pressed', on);
 	};
